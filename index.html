@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="pt-br"><head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador KINGFF</title>
+
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-NZ3DRLQ92X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NZ3DRLQ92X');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="wrapper">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <button class="btn-info" onclick="openInfo()">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="8"></line>
+        <line x1="12" y1="12" x2="12" y2="16"></line>
+      </svg>
+      Sobre o Gerador
+    </button>
+  </div>
+
+  <!-- TOP IMAGE -->
+  <div class="top-image-wrap">
+    <img src="images/king.png" class="top-image" alt="KINGFF">
+    <div class="img-bar">
+      <div class="img-bar-dot"></div>
+      <span class="img-bar-text">Free Fire · Android & iOS</span>
+    </div>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+    <div class="header">
+      <div class="logo-tag">Free Fire Sensitivity</div>
+      <h1>KINGFF</h1>
+      <p class="creator">Não esqueça de seguir o dono do perfil 🔥</p>
+    </div>
+
+    <!-- PLATFORM SELECTOR -->
+    <div class="field-wrap">
+      <label class="field-label">Plataforma</label>
+      <div class="platform-selector">
+        <button class="platform-btn active" id="btn-android" onclick="setPlatform('android')">
+          <span class="plat-icon">🤖</span>
+          <span class="plat-label">Android</span>
+        </button>
+        <button class="platform-btn" id="btn-ios" onclick="setPlatform('ios')">
+          <span class="plat-icon">🍎</span>
+          <span class="plat-label">iOS</span>
+        </button>
+        <button class="platform-btn" id="btn-mobilador" onclick="setPlatform('mobilador')">
+          <span class="plat-icon">🖱️</span>
+          <span class="plat-label">Mobilador</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="field-wrap field-celular" id="field-celular">
+      <label class="field-label">Modelo do celular</label>
+      <input type="text" id="celular" placeholder="Ex: Realme C75">
+    </div>
+
+    <div class="field-wrap">
+      <label class="field-label">Nível de sensibilidade</label>
+      <div class="select-wrap">
+        <select id="nivel">
+          <option value="alta">🔴 Alta</option>
+          <option value="media">🟡 Média</option>
+          <option value="baixa">🟢 Baixa</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="erro" id="erro"></div>
+
+    <button class="btn-primary" onclick="gerar()">⚡ Gerar Sensibilidade</button>
+
+    <a href="https://www.tiktok.com/@kingffzx7" target="_blank" style="text-decoration:none;">
+      <button class="btn-secondary" type="button">🎵 Siga o Dono no TikTok</button>
+    </a>
+
+    <div class="result" id="resultado">
+      <div class="result-header">✦ Configuração Gerada</div>
+      <div class="result-body" id="resultado-body"></div>
+    </div>
+
+    <!-- MOBILADOR PANEL -->
+    <div id="mobilador-panel" style="display:none;">
+      <div class="mob-info-box">
+        <span class="mob-info-icon">🖱️</span>
+        <span class="mob-info-text">Configuração otimizada para o <b>Mobilador</b> — emulador de mouse para Free Fire</span>
+      </div>
+
+      <div class="field-wrap" style="margin-top:16px;">
+        <label class="field-label">Nível de sensibilidade</label>
+        <div class="select-wrap">
+          <select id="nivel-mob">
+            <option value="alta">🔴 Alta</option>
+            <option value="media">🟡 Média</option>
+            <option value="baixa">🟢 Baixa</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- TOGGLE SENSIBILIDADE COMUTADA -->
+      <div class="toggle-wrap" onclick="toggleComutada()">
+        <div class="toggle-info">
+          <span class="toggle-title">Sensibilidade Comutada</span>
+          <span class="toggle-desc">Opcional — só ative se já configurou um botão comutado no Mobilador</span>
+        </div>
+        <div class="toggle-switch" id="toggle-comutada">
+          <div class="toggle-thumb"></div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="gerarMobilador()">🖱️ Gerar Config Mobilador</button>
+
+      <div class="result" id="resultado-mob" style="display:none; margin-top:16px;">
+        <div class="result-header">✦ Configuração Mobilador</div>
+        <div class="result-body" id="resultado-mob-body"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"><span>áudio</span></div>
+
+  <!-- AUDIO CARD -->
+  <div class="audio-card">
+    <div class="audio-title">
+      <span></span> Áudio Especial
+    </div>
+
+    <div class="custom-player">
+      <button id="playBtn" class="play"></button>
+      <div class="player-info">
+        <div class="progress-container" id="progressContainer">
+          <div class="progress" id="progress"></div>
+        </div>
+      </div>
+      <span id="time">0:00</span>
+    </div>
+
+    <audio id="audio" src="media/audio.mp3"></audio>
+  </div>
+
+
+  <!-- INFO MODAL -->
+  <div class="modal-overlay" id="infoModal" onclick="handleOverlayClick(event)">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <span class="modal-title">Sobre o Gerador</span>
+        <button class="modal-close" onclick="closeInfo()">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <!-- COMO USAR -->
+        <div class="info-section">
+          <div class="info-section-title">Como Usar</div>
+          <div class="info-steps">
+            <div class="info-step">
+              <span class="step-num">1</span>
+              <span class="step-text">Escolha sua <b>plataforma</b>: Android, iOS ou Mobilador</span>
+            </div>
+            <div class="info-step">
+              <span class="step-num">2</span>
+              <span class="step-text"><b>Android / iOS:</b> digite o modelo exato do celular e escolha o nível de sensibilidade</span>
+            </div>
+            <div class="info-step">
+              <span class="step-num">3</span>
+              <span class="step-text"><b>Mobilador:</b> escolha o nível de sensibilidade. O gerador entrega DPI do mouse, DPI do celular e todas as configurações prontas</span>
+            </div>
+            <div class="info-step">
+              <span class="step-num">4</span>
+              <span class="step-text">Clique em <b>Gerar</b>, anote os valores e aplique nas configurações do Free Fire ou do Mobilador</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLATAFORMAS -->
+        <div class="info-section">
+          <div class="info-section-title">Plataformas</div>
+          <div class="config-grid">
+            <div class="config-card">
+              <span class="config-icon">🤖</span>
+              <div class="config-info">
+                <div class="config-name">Android</div>
+                <div class="config-desc">Gera: Geral, Red Dot, 2X, 4X, AWM, DPI e Tamanho do Botão</div>
+              </div>
+            </div>
+            <div class="config-card">
+              <span class="config-icon">🍎</span>
+              <div class="config-info">
+                <div class="config-name">iOS</div>
+                <div class="config-desc">Gera: Geral, Red Dot, 2X, 4X, AWM, Rastreamento e Tamanho do Botão</div>
+              </div>
+            </div>
+            <div class="config-card">
+              <span class="config-icon">🖱️</span>
+              <div class="config-info">
+                <div class="config-name">Mobilador</div>
+                <div class="config-desc">Gera: DPI do Mouse, DPI do Celular, Aceleração do Contador, Sensibilidade Horizontal e Vertical. Suporte opcional para Sensibilidade Comutada</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- O QUE É CADA CONFIG -->
+        <div class="info-section">
+          <div class="info-section-title">O que é cada configuração</div>
+          <div class="config-grid">
+            <div class="config-card">
+              <span class="config-icon">🎯</span>
+              <div class="config-info">
+                <div class="config-name">Geral / Red Dot / 2X / 4X / AWM</div>
+                <div class="config-desc">Sensibilidade de cada mira no Free Fire. Quanto maior o valor, mais rápida a câmera ao mirar</div>
+              </div>
+            </div>
+            <div class="config-card">
+              <span class="config-icon">⚙</span>
+              <div class="config-info">
+                <div class="config-name">DPI (Android)</div>
+                <div class="config-desc">Define a velocidade de resposta do toque na tela. Valores altos = mais reativo</div>
+              </div>
+            </div>
+            <div class="config-card">
+              <span class="config-icon">🖱️</span>
+              <div class="config-info">
+                <div class="config-name">Mobilador — DPI do Mouse</div>
+                <div class="config-desc">Valor do botão físico de DPI do seu mouse. Quanto maior, mais sensível o movimento horizontal/vertical</div>
+              </div>
+            </div>
+            <div class="config-card">
+              <span class="config-icon">⚡</span>
+              <div class="config-info">
+                <div class="config-name">Mobilador — Aceleração</div>
+                <div class="config-desc">Controla o peso do movimento. Valores baixos = mais leve e acelerado. Valores altos = mais pesado e controlado</div>
+              </div>
+            </div>
+            <div class="config-card">
+              <span class="config-icon">↔️</span>
+              <div class="config-info">
+                <div class="config-name">Mobilador — Comutada</div>
+                <div class="config-desc">Sensibilidade alternativa ativada por um botão configurado. Use só se já tiver um botão comutado configurado no Mobilador</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DICAS -->
+        <div class="info-section">
+          <div class="info-section-title">Dicas</div>
+          <div class="tips-list">
+            <div class="tip-item"><span class="tip-icon">⚡</span>Teste sempre no modo Treinamento antes de entrar em ranqueadas</div>
+            <div class="tip-item"><span class="tip-icon">🎯</span>Mira indo longe demais? Reduza o nível para Média ou Baixa</div>
+            <div class="tip-item"><span class="tip-icon">🖱️</span>No Mobilador, DPI de mouse alto exige sensibilidade mais baixa — o gerador já calcula isso automaticamente</div>
+            <div class="tip-item"><span class="tip-icon">🏆</span>Use os mesmos valores por pelo menos 1 semana antes de mudar — consistência vale mais que sensibilidade perfeita</div>
+            <div class="tip-item"><span class="tip-icon">🔥</span>Siga o KINGFF no TikTok para dicas e configs exclusivas toda semana!</div>
+          </div>
+        </div>
+
+        <!-- SOBRE O CRIADOR -->
+        <div class="info-section">
+          <div class="info-section-title">Sobre o Criador</div>
+          <div class="creator-card">
+            <div class="creator-avatar">🎮</div>
+            <div class="creator-name">KINGFF</div>
+            <div class="creator-bio">Criador de conteúdo focado em otimização e configuração para Free Fire no Android, iOS e Mobilador. Dicas, sensibilidades e tutoriais para você jogar melhor.</div>
+            <a href="https://www.tiktok.com/@kingffzx7" target="_blank" class="creator-tiktok">
+              🎵 Seguir no TikTok
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+  <!-- LOADING OVERLAY -->
+  <div class="loading-overlay" id="loadingOverlay">
+
+    <!-- Partículas decorativas -->
+    <div class="ld-particle p1"></div>
+    <div class="ld-particle p2"></div>
+    <div class="ld-particle p3"></div>
+    <div class="ld-particle p4"></div>
+
+    <div class="loading-box">
+
+      <!-- Tag topo -->
+      <div class="ld-tag">KINGFF</div>
+
+      <!-- Anel principal -->
+      <div class="loading-ring-wrap">
+        <svg class="loading-svg" viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#aaaaaa"></stop>
+              <stop offset="100%" style="stop-color:#ffffff"></stop>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+              <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+            </filter>
+          </defs>
+          <!-- Trilha de fundo -->
+          <circle class="ring-bg" cx="80" cy="80" r="66"></circle>
+          <!-- Trilha decorativa interna -->
+          <circle class="ring-inner" cx="80" cy="80" r="54"></circle>
+          <!-- Anel de progresso -->
+          <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="66" filter="url(#glow)"></circle>
+        </svg>
+
+        <!-- Conteúdo central -->
+        <div class="loading-center">
+          <div class="loading-percent" id="loadingPercent">0%</div>
+          <div class="loading-sub">precisão</div>
+        </div>
+      </div>
+
+      <!-- Label animado -->
+      <div class="loading-label" id="loadingLabel">Calculando precisão...</div>
+
+      <!-- Barra de progresso secundária -->
+      <div class="ld-bar-wrap">
+        <div class="ld-bar" id="ldBar"></div>
+      </div>
+
+      <!-- Rodapé -->
+      <div class="ld-footer">Free Fire · Gerador KINGFF</div>
+
+    </div>
+  </div>
+
+<script src="js/modelos.js"></script>
+<script src="js/gerador.js"></script>
+<script src="js/player.js"></script>
+
+
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registrado com sucesso!"))
+        .catch((error) => console.error("Erro ao registrar Service Worker:", error));
+    }
+  </script>
+</body></html>
